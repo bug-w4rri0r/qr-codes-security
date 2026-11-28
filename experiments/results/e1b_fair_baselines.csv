@@ -1,0 +1,6 @@
+package,certificate_B,package_B,zlib_used,stored_B,base64_chars,v_base64_L,v_binary_L,v_base64_M,v_binary_M,v_base64_Q,v_binary_Q,v_base64_H,v_binary_H
+"Ed25519, CBOR certificate (same container)",172,314,False,314,420,13,11,16,13,19,16,22,19
+"ECDSA P-256, CBOR certificate (same container)",177,319,False,319,428,14,11,16,13,19,16,22,19
+"RSA-2048, CBOR certificate (same container)",628,964,False,964,1288,26,22,30,25,36,30,>40,35
+"Ed25519, COSE_Sign1 + CWT certificate",152,265,False,265,356,12,10,14,12,17,15,20,17
+"ECDSA P-256, COSE_Sign1 + CWT certificate",154,267,False,267,356,12,10,14,12,17,15,20,17

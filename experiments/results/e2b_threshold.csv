@@ -1,0 +1,13 @@
+code,level,version,max_damage_pct_95
+plain,L,3,0
+plain,M,3,0
+plain,Q,4,0
+plain,H,5,0
+mode_a,L,8,2
+mode_a,M,9,6
+mode_a,Q,12,15
+mode_a,H,14,4
+mode_b,L,13,4
+mode_b,M,16,4
+mode_b,Q,19,10
+mode_b,H,22,12

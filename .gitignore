@@ -54,3 +54,5 @@ Thumbs.db
 !experiments/paper_codes/*.png
 !experiments/results/*.json
 !experiments/results/cross_mode/*.txt
+!experiments/scenarios/*.png
+!experiments/scenarios/*.txt

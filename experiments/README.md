@@ -14,17 +14,29 @@ numpy 2.3.5 (2026-11-28).
 | `cross_mode_demo.py` | builds a forged Root-Only code from the certificate and certificate signature of the paper's Mode B code | `results/cross_mode/*.txt` |
 | `e1_size.py` | package size and QR version (Base64 and binary, levels L–H) of the paper's codes, and of the same Mode B content with X.509 certificates (Ed25519, ECDSA P-256, RSA-2048; minimal and typical profiles), 50 runs | `results/e1_paper_codes.csv`, `results/e1_x509_comparison.csv`, `results/e1_x509_runs.csv` |
 | `e2_readability.py`, `e2_plot.py`, `fig_readability.tex` | simulated decoding success against code size on the image, for the unsigned payload, Mode A and Mode B at levels L–H | `results/e2_readability.csv`, `results/e2_threshold.csv`, `results/e2_*.dat`, `results/e2_env.json` |
+| `e1b_fair_baselines.py` (v3.0.1) | the same container and certificate schema with Ed25519, ECDSA P-256 and RSA-2048, and a COSE_Sign1 + CWT encoding of the same chain | `results/e1b_fair_baselines.csv` |
+| `e4_crypto_timing.py` (v3.0.1) | signing, verification and full-chain verification time of Ed25519, ECDSA P-256 and RSA-2048 | `results/e4_crypto_timing.csv`, `results/e4_env.json` |
+| `e2b_damage.py`, `e2b_plot.py`, `fig_damage.tex` (v3.0.1) | simulated decoding success against the occluded area of the symbol, levels L–H | `results/e2b_damage.csv`, `results/e2b_threshold.csv`, `results/e2b_*.dat` |
 
 Inputs: `paper_codes/qr_pwr_campus_direct.png` (Mode A) and `paper_codes/qr_w4n_k34_chain.png`
-(Mode B), the two genuine codes shown in the paper.
+(Mode B), the two codes of the v1.0.0 prototype shown in the first manuscript versions; they
+have the same text length and QR version as the codes of the current format.
 
-## How to run (from the repository root, branch v2.0.0)
+`scenarios/` (v3.0.1) holds the two scenario codes of the manuscript generated with the current
+tools (same keys, payloads and certificate fields), together with the generator and reader output
+(`create_*.txt`, `read_*.txt`).
+
+## How to run (from the repository root, branch v3.0.1)
 
 ```bash
 pip install -r requirements.txt
 python experiments/e1_size.py
 python experiments/e2_readability.py          # about 10 minutes
 python experiments/e2_plot.py
+python experiments/e1b_fair_baselines.py
+python experiments/e4_crypto_timing.py           # run on an idle machine
+python experiments/e2b_damage.py                 # about 2 hours
+python experiments/e2b_plot.py
 ```
 
 `e3_attacks.py` needs the original reader. Extract it from the `v1.0.0` branch into a separate folder:

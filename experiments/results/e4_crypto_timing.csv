@@ -1,0 +1,4 @@
+scheme,sign_us,sign_ops_s,verify_us,verify_ops_s,chain_verify_us,chain_verify_ops_s,iterations,repeats
+Ed25519,60.5,16534,165.9,6029,346.9,2883,2000,7
+ECDSA P-256,42.2,23723,110.3,9066,215.2,4648,2000,7
+RSA-2048,433.9,2304,37.6,26568,85.9,11647,2000,7
