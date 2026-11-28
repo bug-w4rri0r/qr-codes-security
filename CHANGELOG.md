@@ -1,5 +1,15 @@
 # Changelog
 
+## v3.0.0 (2026-11-28)
+
+Experiments of the revised manuscript; tools and container format unchanged from v2.0.0.
+
+- `experiments/e3_attacks.py`: 15 containers through the v1.0.0 and v2.0.0 readers.
+- `experiments/cross_mode_demo.py`: forged Root-Only code from the paper's Mode B code.
+- `experiments/e1_size.py`: package size and QR version vs. X.509 (50 runs).
+- `experiments/e2_readability.py`: simulated scanning robustness.
+- README: experiments section; warning that `--legacy-v1` accepts the cross-mode forgery.
+
 ## v2.0 (2026-11-04)
 
 Aligned with the paper "Secure QR Codes: Authenticity Verification via EdDSA Signatures and CBOR
