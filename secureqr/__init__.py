@@ -10,4 +10,4 @@ Modules:
     secureqr.cli    command-line tools (create, read, keygen, issue_cert, show_cert)
 """
 
-__version__ = "2.0.0"
+__version__ = "3.0.1"

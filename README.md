@@ -1,4 +1,4 @@
-# Secure QR Codes with Ed25519 Signatures and CBOR Certificates (v2)
+# Secure QR Codes with Ed25519 Signatures and CBOR Certificates (v3.0.1)
 
 Reference implementation for the paper
 **"Secure QR Codes: Authenticity Verification via EdDSA Signatures and CBOR Certificates"**
@@ -71,15 +71,20 @@ git clone https://github.com/bug-w4rri0r/qr-codes-security.git
 cd qr-codes-security
 ```
 ```bash
-git switch v2.0.0
+git switch v3.0.1
 ```
 
 All later commands are run from this repository folder.
 
-| Branch | Content |
-|---|---|
-| `v2.0.0` | this version: paper-aligned toolchain, tests, benchmarks, reproduction script |
-| `v1.0.0` | the original v1 code (snapshot of `main` before v2), used for the figures in the paper |
+| Branch | Manuscript version | Content |
+|---|---|---|
+| `v1.0.0` | v1 (first submission) | original prototype; produced the figures of the first manuscript versions; the naive baseline in the experiments |
+| `v2.0.0` | v2 | hardened implementation: container format v2 (role-separated signatures, deterministic CBOR certificates, mandatory `exp`, schema validation, bounded decompression), tests, benchmarks, reproduction script |
+| `v3.0.0` | v3.0.0 | v2.0.0 + [`experiments/`](experiments/README.md): security tests of the v1 and v2 readers, cross-mode forgery, size comparison with X.509, scanning-robustness simulation |
+| `v3.0.1` | v3.0.1 (journal submission) | **this branch:** v3.0.0 + fair size baselines (same container with ECDSA/RSA, COSE/CWT), signature timing, damaged-code simulation, scenario codes of the manuscript, pipeline benchmark |
+
+The QR container format is **v2** (context strings `SecureQR/v2/...`) since branch `v2.0.0`;
+the v3.x branches add experiments and leave the format and the tools unchanged.
 
 ---
 

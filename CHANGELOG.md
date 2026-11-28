@@ -1,5 +1,25 @@
 # Changelog
 
+## v3.0.1 (2026-11-28)
+
+Experiments of manuscript v3.0.1; tools and container format unchanged.
+
+- `experiments/e1b_fair_baselines.py`: same container with ECDSA P-256 and RSA-2048; COSE_Sign1 + CWT.
+- `experiments/e4_crypto_timing.py`: Ed25519 vs. ECDSA P-256 vs. RSA-2048 timing.
+- `experiments/e2b_damage.py`: simulated decoding of partially occluded codes.
+- `experiments/scenarios/`: the manuscript's scenario codes generated with the current tools.
+- `experiments/results/pipeline_*.json`: pipeline benchmark of this version.
+
+## v3.0.0 (2026-11-28)
+
+Experiments of the revised manuscript; tools and container format unchanged from v2.0.0.
+
+- `experiments/e3_attacks.py`: 15 containers through the v1.0.0 and v2.0.0 readers.
+- `experiments/cross_mode_demo.py`: forged Root-Only code from the paper's Mode B code.
+- `experiments/e1_size.py`: package size and QR version vs. X.509 (50 runs).
+- `experiments/e2_readability.py`: simulated scanning robustness.
+- README: experiments section; warning that `--legacy-v1` accepts the cross-mode forgery.
+
 ## v2.0 (2026-11-04)
 
 Aligned with the paper "Secure QR Codes: Authenticity Verification via EdDSA Signatures and CBOR
