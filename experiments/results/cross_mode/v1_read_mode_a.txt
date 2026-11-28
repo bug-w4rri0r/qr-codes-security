@@ -1,0 +1,36 @@
+Loaded 1 trusted root key(s).
+Scanning image: qr_pwr_campus_direct.png ...
+Compression:       ZLIB (Decompressed)
+Format:            VALID CBOR
+
+--- STARTING SECURITY VERIFICATION ---
+
+[Direct Trust Details - Mode: Root-Only (Direct Trust)]
+   Payload Size:          39 bytes
+   Payload Signature:     64 bytes (Ed25519)
+
+1. Verifying Data Integrity (Signed directly by Root?)...
+   [OK] Data is AUTHENTIC and UNMODIFIED.
+--------------------------------------------------
+✅ SUCCESS: DATA VERIFIED AND SECURE
+
+==============================
+      PAYLOAD CONTENT      
+==============================
+Welcome to the PWrcampus (Direct Mode)!
+==============================
+
+
+=================================================================
+ READING SUMMARY
+=================================================================
+ Input File:        qr_pwr_campus_direct.png
+ PKI Mode:          Root-Only (Direct Trust)
+-----------------------------------------------------------------
+ QR Version:        8 (Estimated)
+ Error Correction:  N/A (Hidden by Reader)
+ Encoding:          Base64
+ Compression:       YES (ZLIB)
+ Payload Size:      39 bytes (Decompressed)
+ Structure Size:    135 bytes (Compressed/CBOR)
+=================================================================

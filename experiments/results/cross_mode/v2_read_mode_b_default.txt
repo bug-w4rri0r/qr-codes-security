@@ -1,0 +1,23 @@
+Loaded 1 trusted root key(s).
+Scanning image: qr_w4n_k34_chain.png ...
+Compression:       ZLIB (Decompressed)
+Format:            VALID CBOR (schema checked)
+
+--- STARTING SECURITY VERIFICATION ---
+
+[Certificate & Authorization Details - Mode: Root + App (Certificate Chain)]
+   Issuer (iss):          PWr-Campus
+   Subject (sub):         W4N-K34
+   Valid From (nbf):      2025-10-01
+   Expires (exp):         2030-12-31
+   -----------------------
+   Payload Size:          37 bytes
+   Payload Signature:     64 bytes (Ed25519)
+   Certificate Signature: 64 bytes (Ed25519)
+
+1. Certificate signature (Root)
+   [FAIL]
+--------------------------------------------------
+SECURITY WARNING: VERIFICATION FAILED
+Reason: Certificate signature INVALID (does not match any trusted root)
+Payload not displayed (use --show-untrusted to print it anyway).

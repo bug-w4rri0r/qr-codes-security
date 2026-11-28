@@ -1,0 +1,6 @@
+genuine container keys : ['cert', 'cert_sig', 'payload', 'payload_sig']
+forged container keys  : ['payload', 'payload_sig']
+forged payload         : CBOR(cert), 108 bytes
+forged payload (hex)   : a6636973736a5057722d43616d707573637375626757344e2d4b333463616c67674564323535313963707562582005007d5003241e75aba7603e08d6cbd8cabe2cf6ff7cfa73f1651d973ece7a96636e62666a323032352d31302d3031636578706a323033302d31322d3331
+forged payload_sig     : cert_sig copied from the genuine code (64 bytes)
+forged QR              : version 11, error level L

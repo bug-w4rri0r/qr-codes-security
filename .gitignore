@@ -49,3 +49,8 @@ dist/
 venv/
 .DS_Store
 Thumbs.db
+
+# --- Experiments of the journal manuscript: inputs and results are part of the repository ---
+!experiments/paper_codes/*.png
+!experiments/results/*.json
+!experiments/results/cross_mode/*.txt

@@ -486,6 +486,12 @@ verify them with v1 rules:
 python qr-read.py --image <v1_image.png> --trusted-dir ./trusted_roots/ --legacy-v1
 ```
 
+> **Warning:** `--legacy-v1` re-enables the v1 rules on purpose, including the missing domain
+> separation. It therefore also accepts the cross-mode forgery shown in
+> [`experiments/`](experiments/README.md) (a Root signature over a certificate re-presented as a
+> Root-Only payload signature). Use it only to check old codes such as the paper's figures, never
+> in a deployed verifier.
+
 ### All options
 
 | Tool | Option | Effect |
@@ -643,6 +649,20 @@ Timings depend on the machine and its load; run each benchmark a few times and c
 The scripts that produced the numbers in the paper are archived unchanged in
 [`benchmarks/paper_v1/`](benchmarks/paper_v1/README.md).
 
+### Experiments of the journal manuscript
+
+[`experiments/`](experiments/README.md) holds the scripts and raw results of the evaluation in
+the revised manuscript: security tests of the v1 and v2 readers (15 cases), the cross-mode
+forgery built from the paper's Mode B code, a size comparison with X.509-based packages, and a
+simulated scanning-robustness experiment. The two genuine codes of the paper are included as
+input in `experiments/paper_codes/`.
+
+```bash
+python experiments/e1_size.py
+python experiments/e2_readability.py
+python experiments/e3_attacks.py --v1 <folder with the v1.0.0 sources>
+```
+
 ---
 
 ## 12. Tests
@@ -791,6 +811,7 @@ text) and is **COSE-inspired**, but the container is not a COSE_Sign1 message.
 │   ├── benchmark_pipeline.py    # full generation / verification pipeline
 │   ├── env_info.py              # environment report
 │   └── paper_v1/                # scripts used for the paper, archived unchanged
+├── experiments/                 # evaluation of the revised manuscript: scripts, inputs, results
 ├── tests/test_secure_qr.py      # unittest suite (35 tests)
 ├── examples/                    # sample payloads, unsigned plain-QR baseline (plain_qr/)
 ├── trusted_roots/               # reader trust store: Root public keys only

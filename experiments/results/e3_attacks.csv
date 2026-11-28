@@ -1,0 +1,31 @@
+case,description,goal,reader,qr_text_chars,verdict,reason,decompressed_bytes,time_ms,peak_memory_kB
+C1,Genuine Mode A code,--,v1.0.0,180,accept,,129,3.86,57
+C2,Genuine Mode B code,--,v1.0.0,424,accept,,317,0.91,58
+C3,Payload modified after signing,G2,v1.0.0,424,reject,Payload signature is INVALID. ,317,1.03,58
+C4,Code signed with the attacker's own key (Mode A),G1,v1.0.0,180,reject,Payload signature INVALID (does not match any trusted root).,129,0.3,57
+C5,Attacker key with a self-made certificate,G1,v1.0.0,420,reject,Certificate signature INVALID (does not match any trusted root).,317,0.37,58
+C6,"Cross-mode reuse: {CBOR(cert), cert_sig} as Mode A",G1,v1.0.0,272,accept,,197,0.22,57
+C7,Certificate stripped from a Mode B code,"G1, G3",v1.0.0,180,reject,Payload signature INVALID (does not match any trusted root).,129,0.27,57
+C8,Certificate of another device spliced in,G1,v1.0.0,424,reject,Payload signature is INVALID. ,317,0.78,58
+C9,Expired certificate (exp in the past),G3,v1.0.0,420,reject,Certificate date validation failed.,317,0.52,58
+C10,"Certificate without exp, issued by the Root",G3,v1.0.0,408,accept,,302,0.67,57
+C11,Certificate with unparseable exp (31/12/2020),G3,v1.0.0,428,accept,,317,1.01,58
+C12,Malformed container (payload_sig 63 bytes),G4,v1.0.0,180,reject,Payload signature INVALID (does not match any trusted root).,128,0.09,57
+C13,Wrong types (payload as text string),G4,v1.0.0,180,reject,Payload signature INVALID (does not match any trusted root).,129,0.65,57
+C14,"Decompression bomb (2 MB of zeros, attacker key)",G4,v1.0.0,2792,reject,Payload signature INVALID (does not match any trusted root).,2000092,14.87,7412
+C15,Mode A code where policy requires a chain,policy,v1.0.0,180,accept,,129,0.29,57
+C1,Genuine Mode A code,--,v2.0.0,180,accept,,129,0.35,74
+C2,Genuine Mode B code,--,v2.0.0,424,accept,,317,26.06,247
+C3,Payload modified after signing,G2,v2.0.0,424,reject,Payload signature INVALID,317,0.82,74
+C4,Code signed with the attacker's own key (Mode A),G1,v2.0.0,180,reject,Payload signature INVALID (does not match any trusted root),129,0.25,74
+C5,Attacker key with a self-made certificate,G1,v2.0.0,424,reject,Certificate signature INVALID (does not match any trusted root),317,0.35,74
+C6,"Cross-mode reuse: {CBOR(cert), cert_sig} as Mode A",G1,v2.0.0,276,reject,Payload signature INVALID (does not match any trusted root),197,0.32,74
+C7,Certificate stripped from a Mode B code,"G1, G3",v2.0.0,180,reject,Payload signature INVALID (does not match any trusted root),129,0.35,74
+C8,Certificate of another device spliced in,G1,v2.0.0,424,reject,Payload signature INVALID,317,1.0,74
+C9,Expired certificate (exp in the past),G3,v2.0.0,416,reject,Certificate has EXPIRED (exp 2021-12-31),317,0.75,74
+C10,"Certificate without exp, issued by the Root",G3,v2.0.0,404,reject,Certificate has no expiration date (exp),302,0.52,74
+C11,Certificate with unparseable exp (31/12/2020),G3,v2.0.0,420,reject,Invalid time value: '31/12/2020',317,0.64,74
+C12,Malformed container (payload_sig 63 bytes),G4,v2.0.0,180,reject,input rejected: payload_sig must be 64 bytes,,0.1,74
+C13,Wrong types (payload as text string),G4,v2.0.0,180,reject,input rejected: payload must be non-empty bytes,,0.09,74
+C14,"Decompression bomb (2 MB of zeros, attacker key)",G4,v2.0.0,2792,reject,input rejected: Decompressed data exceeds limit,,0.11,173
+C15,Mode A code where policy requires a chain,policy,v2.0.0,180,reject,"Certificate chain required (--require-chain), but the code is Root-Only",129,0.12,74

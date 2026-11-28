@@ -1,0 +1,3 @@
+mode,payload_B,cbor_B,zlib_B,base64_chars,base64_overhead_pct,v_base64_L,v_binary_L,v_base64_M,v_binary_M,v_base64_Q,v_binary_Q,v_base64_H,v_binary_H
+A (Root-only),39,128,135,180,33.3,8,7,9,8,12,10,14,11
+B (Root+App),37,314,314,420,33.8,13,11,16,13,19,16,22,19

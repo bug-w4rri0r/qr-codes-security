@@ -1,0 +1,28 @@
+{
+  "env": {
+    "python": "3.14.0",
+    "os": "Windows 11",
+    "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+    "cryptography": "46.0.3",
+    "cbor2": "5.7.1",
+    "segno": "1.6.6",
+    "opencv-python": "4.12.0.88",
+    "numpy": "2.3.5"
+  },
+  "trials": 40,
+  "sizes": [
+    80,
+    120,
+    160,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    600,
+    700
+  ],
+  "seed": 20261128
+}

@@ -1,0 +1,40 @@
+Loaded 1 trusted root key(s).
+Scanning image: forged_mode_a.png ...
+Compression:       ZLIB (Decompressed)
+Format:            VALID CBOR (schema checked)
+
+--- STARTING SECURITY VERIFICATION ---
+
+[Direct Trust Details - Mode: Root-Only (Direct Trust)]
+   Payload Size:          108 bytes
+   Payload Signature:     64 bytes (Ed25519)
+
+[LEGACY] Verifying with v1 rules (no domain separation).
+1. Payload signature (Root)
+   [OK]
+--------------------------------------------------
+SUCCESS: DATA VERIFIED AND SECURE
+
+==============================
+      PAYLOAD CONTENT
+==============================
+[Binary Data] Hex: a6636973736a5057722d43616d707573637375626757344e2d4b333463616c67674564323535313963707562582005007d5003241e75aba7603e08d6cbd8cabe2cf6ff7cfa73f1651d973ece7a96636e62666a323032352d31302d3031636578706a323033302d31322d3331
+==============================
+
+
+=================================================================
+ READING SUMMARY
+=================================================================
+ Input File:        forged_mode_a.png
+ PKI Mode:          Root-Only (Direct Trust)
+ Verification:      VERIFIED
+ Payload:           <binary> (108 bytes) a6636973736a5057722d43616d707573...
+-----------------------------------------------------------------
+ QR Version:        11 (Estimated)
+ Error Correction:  N/A (Hidden by Reader)
+ Encoding:          Base64
+ Compression:       YES (ZLIB)
+ Payload Size:      108 bytes
+ CBOR Size:         197 bytes (decompressed container)
+ Encoded Size:      204 bytes (after Base64 decoding)
+=================================================================
