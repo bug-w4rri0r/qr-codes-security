@@ -56,3 +56,6 @@ Thumbs.db
 !experiments/results/cross_mode/*.txt
 !experiments/scenarios/*.png
 !experiments/scenarios/*.txt
+!experiments/scenarios/attack/*.txt
+!experiments/scenarios/attack/*/*.png
+!experiments/scenarios/attack/*/*.txt

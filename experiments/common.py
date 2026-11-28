@@ -2,7 +2,7 @@
 
 Paths (defaults assume this folder inside the qr-codes-security repository, branch v2.0.0):
   --code-repo  repository root with the secureqr package (default: parent of this folder)
-  --images     the two genuine codes of the paper (default: paper_codes/)
+  --images     the two scenario codes of the manuscript (default: scenarios/, current format)
   --v1         directory with the v1.0.0 sources (git archive v1.0.0 | tar -x -C <dir>), E3 only
 """
 import argparse
@@ -19,7 +19,7 @@ from pathlib import Path
 def args(extra=None):
     p = argparse.ArgumentParser()
     p.add_argument("--code-repo", type=Path, default=Path(__file__).resolve().parents[1])
-    p.add_argument("--images", type=Path, default=Path(__file__).resolve().parent / "paper_codes")
+    p.add_argument("--images", type=Path, default=Path(__file__).resolve().parent / "scenarios")
     p.add_argument("--v1", type=Path)
     p.add_argument("--out", type=Path, default=Path(__file__).parent / "results")
     if extra:

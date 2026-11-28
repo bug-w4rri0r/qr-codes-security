@@ -18,13 +18,16 @@ numpy 2.3.5 (2026-11-28).
 | `e4_crypto_timing.py` (v3.0.1) | signing, verification and full-chain verification time of Ed25519, ECDSA P-256 and RSA-2048 | `results/e4_crypto_timing.csv`, `results/e4_env.json` |
 | `e2b_damage.py`, `e2b_plot.py`, `fig_damage.tex` (v3.0.1) | simulated decoding success against the occluded area of the symbol, levels L–H | `results/e2b_damage.csv`, `results/e2b_threshold.csv`, `results/e2b_*.dat` |
 
-Inputs: `paper_codes/qr_pwr_campus_direct.png` (Mode A) and `paper_codes/qr_w4n_k34_chain.png`
-(Mode B), the two codes of the v1.0.0 prototype shown in the first manuscript versions; they
-have the same text length and QR version as the codes of the current format.
+Inputs (default `--images`): `scenarios/qr_pwr_campus_direct.png` (Mode A) and
+`scenarios/qr_w4n_k34_chain.png` (Mode B), the scenario codes of the manuscript in the current
+format. `paper_codes/` keeps the two codes of the first manuscript versions (naive format) for
+reference; results up to v3.0.0 were computed with them.
 
 `scenarios/` (v3.0.1) holds the two scenario codes of the manuscript generated with the current
 tools (same keys, payloads and certificate fields), together with the generator and reader output
-(`create_*.txt`, `read_*.txt`).
+(`create_*.txt`, `read_*.txt`), the same Mode B code in the naive format (`naive_mode_b.png`,
+generated with the v1.0.0 tools), and in `attack/` the cross-mode forgeries built from both codes
+with the outputs of the naive and the proposed verifier.
 
 ## How to run (from the repository root, branch v3.0.1)
 
