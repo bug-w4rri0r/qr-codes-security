@@ -70,22 +70,24 @@ git clone https://github.com/bug-w4rri0r/qr-codes-security.git
 ```bash
 cd qr-codes-security
 ```
+`main` always holds the latest version (currently v3.0.2). To get a fixed version:
+
 ```bash
-git switch v3.0.2
+git checkout v3.0.2
 ```
 
 All later commands are run from this repository folder.
 
-| Branch | Manuscript version | Content |
-|---|---|---|
-| `v1.0.0` | v1 (first submission) | original prototype; produced the figures of the first manuscript versions; the naive baseline in the experiments |
-| `v2.0.0` | v2 | hardened implementation: container format v2 (role-separated signatures, deterministic CBOR certificates, mandatory `exp`, schema validation, bounded decompression), tests, benchmarks, reproduction script |
-| `v3.0.0` | v3.0.0 | v2.0.0 + [`experiments/`](experiments/README.md): security tests of the v1 and v2 readers, cross-mode forgery, size comparison with X.509, scanning-robustness simulation |
-| `v3.0.1` | v3.0.1 | v3.0.0 + fair size baselines (same container with ECDSA/RSA, COSE/CWT), signature timing, damaged-code simulation, scenario codes of the manuscript, pipeline benchmark |
-| `v3.0.2` | v3.0.2 (journal submission) | **this branch:** v3.0.1 + technical supplement in [`docs/`](docs/README.md); tools, format and results unchanged |
+| Version | Where | Manuscript | Content |
+|---|---|---|---|
+| v1.0.0 | branch `v1.0.0` | v1 | original prototype; the naive baseline in the experiments |
+| v2.0.0 | branch `v2.0.0` | v2 | hardened implementation (container format v2), tests, benchmarks |
+| v3.0.0 | tag `v3.0.0` | v3.0.0 | v2.0.0 + [`experiments/`](experiments/README.md) |
+| v3.0.1 | tag `v3.0.1` | v3.0.1 | v3.0.0 + fair baselines, signature timing, damaged-code simulation, scenario codes |
+| v3.0.2 | branch `v3.0.2` and `main` | v3.0.2 (journal submission) | v3.0.1 + technical supplement in [`docs/`](docs/README.md); tools, format and results unchanged |
 
 The QR container format is **v2** (context strings `SecureQR/v2/...`) since branch `v2.0.0`;
-the v3.x branches add experiments and leave the format and the tools unchanged.
+the v3.x versions add experiments and leave the format and the tools unchanged.
 
 ---
 
