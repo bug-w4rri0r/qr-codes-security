@@ -1,5 +1,9 @@
 # Changelog
 
+## v3.0.2 (2026-12-03)
+
+- `docs/`: technical supplement to manuscript v3.0.2. Tools, container format and results unchanged.
+
 ## v3.0.1 (2026-11-28)
 
 Experiments of manuscript v3.0.1; tools and container format unchanged.

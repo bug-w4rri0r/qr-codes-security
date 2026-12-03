@@ -1,4 +1,4 @@
-# Secure QR Codes with Ed25519 Signatures and CBOR Certificates (v3.0.1)
+# Secure QR Codes with Ed25519 Signatures and CBOR Certificates (v3.0.2)
 
 Reference implementation for the paper
 **"Secure QR Codes: Authenticity Verification via EdDSA Signatures and CBOR Certificates"**
@@ -71,7 +71,7 @@ git clone https://github.com/bug-w4rri0r/qr-codes-security.git
 cd qr-codes-security
 ```
 ```bash
-git switch v3.0.1
+git switch v3.0.2
 ```
 
 All later commands are run from this repository folder.
@@ -81,7 +81,8 @@ All later commands are run from this repository folder.
 | `v1.0.0` | v1 (first submission) | original prototype; produced the figures of the first manuscript versions; the naive baseline in the experiments |
 | `v2.0.0` | v2 | hardened implementation: container format v2 (role-separated signatures, deterministic CBOR certificates, mandatory `exp`, schema validation, bounded decompression), tests, benchmarks, reproduction script |
 | `v3.0.0` | v3.0.0 | v2.0.0 + [`experiments/`](experiments/README.md): security tests of the v1 and v2 readers, cross-mode forgery, size comparison with X.509, scanning-robustness simulation |
-| `v3.0.1` | v3.0.1 (journal submission) | **this branch:** v3.0.0 + fair size baselines (same container with ECDSA/RSA, COSE/CWT), signature timing, damaged-code simulation, scenario codes of the manuscript, pipeline benchmark |
+| `v3.0.1` | v3.0.1 | v3.0.0 + fair size baselines (same container with ECDSA/RSA, COSE/CWT), signature timing, damaged-code simulation, scenario codes of the manuscript, pipeline benchmark |
+| `v3.0.2` | v3.0.2 (journal submission) | **this branch:** v3.0.1 + technical supplement in [`docs/`](docs/README.md); tools, format and results unchanged |
 
 The QR container format is **v2** (context strings `SecureQR/v2/...`) since branch `v2.0.0`;
 the v3.x branches add experiments and leave the format and the tools unchanged.
@@ -816,6 +817,7 @@ text) and is **COSE-inspired**, but the container is not a COSE_Sign1 message.
 │   ├── benchmark_pipeline.py    # full generation / verification pipeline
 │   ├── env_info.py              # environment report
 │   └── paper_v1/                # scripts used for the paper, archived unchanged
+├── docs/                        # technical supplement to the paper
 ├── experiments/                 # evaluation of the revised manuscript: scripts, inputs, results
 ├── tests/test_secure_qr.py      # unittest suite (35 tests)
 ├── examples/                    # sample payloads, unsigned plain-QR baseline (plain_qr/)
