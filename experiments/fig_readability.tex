@@ -1,0 +1,33 @@
+% E2 figure: decoding success rate vs. size of the code on the camera image (simulation).
+% Data: results/e2_<code>_<level>.dat from e2_plot.py. Grayscale with distinct markers and
+% line styles, so it stays readable in black-and-white print. Compile: pdflatex fig_readability.tex
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\begin{document}
+\sffamily
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.3cm, yticklabels at=edge left},
+  width=7.2cm, height=5.4cm, xmin=60, xmax=720, ymin=-0.03, ymax=1.03,
+  xlabel={Code size on the image (pixels across)}, grid=major, grid style={black!15},
+  tick label style={font=\sffamily\scriptsize}, label style={font=\sffamily\footnotesize},
+  title style={font=\sffamily\footnotesize\bfseries},
+  legend style={font=\sffamily\scriptsize, draw=none, column sep=8pt},
+  every axis plot/.append style={line width=0.8pt, mark size=1.8pt}]
+\nextgroupplot[title={Level L: versions 3, 8, 13}, ylabel={Decoding success rate}, legend to name=e2leg, legend columns=3]
+  \addplot[black, mark=o] table[x=pixels, y=rate] {results/e2_plain_L.dat};
+  \addplot[black, dashed, mark=square] table[x=pixels, y=rate] {results/e2_mode_a_L.dat};
+  \addplot[black, densely dotted, mark=triangle] table[x=pixels, y=rate] {results/e2_mode_b_L.dat};
+  \legend{Unsigned payload, Mode A, Mode B}
+\nextgroupplot[title={Level H: versions 5, 14, 22}]
+  \addplot[black, mark=o] table[x=pixels, y=rate] {results/e2_plain_H.dat};
+  \addplot[black, dashed, mark=square] table[x=pixels, y=rate] {results/e2_mode_a_H.dat};
+  \addplot[black, densely dotted, mark=triangle] table[x=pixels, y=rate] {results/e2_mode_b_H.dat};
+\end{groupplot}
+\node[anchor=north] at ([yshift=-0.15cm]current bounding box.south) {\pgfplotslegendfromname{e2leg}};
+\end{tikzpicture}
+\end{document}

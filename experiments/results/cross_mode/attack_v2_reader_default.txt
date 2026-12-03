@@ -1,0 +1,17 @@
+Loaded 1 trusted root key(s).
+Scanning image: forged_mode_a.png ...
+Compression:       ZLIB (Decompressed)
+Format:            VALID CBOR (schema checked)
+
+--- STARTING SECURITY VERIFICATION ---
+
+[Direct Trust Details - Mode: Root-Only (Direct Trust)]
+   Payload Size:          108 bytes
+   Payload Signature:     64 bytes (Ed25519)
+
+1. Payload signature (Root)
+   [FAIL]
+--------------------------------------------------
+SECURITY WARNING: VERIFICATION FAILED
+Reason: Payload signature INVALID (does not match any trusted root)
+Payload not displayed (use --show-untrusted to print it anyway).

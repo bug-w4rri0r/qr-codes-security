@@ -1,0 +1,47 @@
+Loaded 1 trusted root key(s).
+Scanning image: qr_w4n_k34_chain.png ...
+Compression:       ZLIB (Decompressed)
+Format:            VALID CBOR
+
+--- STARTING SECURITY VERIFICATION ---
+
+[Certificate & Authorization Details - Mode: Root + App (Certificate Chain)]
+   Issuer (iss):          PWr-Campus
+   Subject (sub):         W4N-K34
+   Valid From (nbf):      2025-10-01
+   Expires (exp):         2030-12-31
+   -----------------------
+   Payload Size:          37 bytes
+   Payload Signature:     64 bytes (Ed25519)
+   Certificate Signature: 64 bytes (Ed25519)
+
+1. Verifying Certificate (Signed by Root?)...
+   [OK] Certificate is TRUSTED.
+2. Validating Metadata (Dates, Issuer)...
+   [OK] Metadata is valid.
+3. Verifying Data Integrity (Signed by App?)...
+   [OK] Data is AUTHENTIC and UNMODIFIED.
+--------------------------------------------------
+✅ SUCCESS: DATA VERIFIED AND SECURE
+
+==============================
+      PAYLOAD CONTENT      
+==============================
+Access to laboratory W4N-K34 granted.
+==============================
+
+Issued to (Subject): W4N-K34
+
+=================================================================
+ READING SUMMARY
+=================================================================
+ Input File:        qr_w4n_k34_chain.png
+ PKI Mode:          Root + App (Certificate Chain)
+-----------------------------------------------------------------
+ QR Version:        13 (Estimated)
+ Error Correction:  N/A (Hidden by Reader)
+ Encoding:          Base64
+ Compression:       YES (ZLIB)
+ Payload Size:      37 bytes (Decompressed)
+ Structure Size:    314 bytes (Compressed/CBOR)
+=================================================================

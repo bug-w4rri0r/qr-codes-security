@@ -1,0 +1,20 @@
+Loading Root CA Private Key from ./certs_vault/PWr-Campus_priv.pem...
+Payload:           "Welcome to the PWrcampus (Direct Mode)!" (39 bytes, UTF-8 text)
+Generating QR structure using Root-Only (Direct Trust)...
+
+=================================================================
+ SUCCESS - QR CODE GENERATED
+=================================================================
+ PKI Mode:          Root-Only (Direct Trust)
+ Output File:       paper_run/v301/qr_pwr_campus_direct.png
+ Payload:           "Welcome to the PWrcampus (Direct Mode)!" (39 bytes, UTF-8 text)
+-----------------------------------------------------------------
+ QR Version:        8 (Max limit: 26)
+ Error Correction:  L
+ Encoding:          Base64 (Safe for Cameras)
+ Compression:       YES (ZLIB)
+ CBOR Size:         128 bytes (before compression)
+ Encoded Size:      133 bytes (after compression, before Base64)
+ QR Text Length:    180 chars (Base64)
+ QR Size:           49x49 modules
+=================================================================

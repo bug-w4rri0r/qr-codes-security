@@ -1,0 +1,40 @@
+% E2b figure: decoding success rate vs. occluded fraction of the symbol, per error correction
+% level, for the unsigned payload, Mode A and Mode B (data: results/e2b_*.dat from e2b_plot.py).
+% Grayscale with distinct markers and line styles. Compile: pdflatex fig_damage.tex
+\documentclass[border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\begin{document}
+\sffamily
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=0.9cm, yticklabels at=edge left},
+  width=5.6cm, height=5.0cm, xmin=-1, xmax=26, ymin=-0.03, ymax=1.03,
+  xlabel={Occluded area of the symbol (\%)}, grid=major, grid style={black!15},
+  tick label style={font=\sffamily\scriptsize}, label style={font=\sffamily\footnotesize},
+  title style={font=\sffamily\footnotesize\bfseries},
+  legend style={font=\sffamily\scriptsize, draw=none, column sep=8pt},
+  every axis plot/.append style={line width=0.8pt, mark size=1.6pt}]
+\nextgroupplot[title={Unsigned payload}, ylabel={Decoding success rate}, legend to name=e2bleg, legend columns=4]
+  \addplot[black, mark=o] table[x=damage, y=rate] {results/e2b_plain_L.dat};
+  \addplot[black, dashed, mark=square] table[x=damage, y=rate] {results/e2b_plain_M.dat};
+  \addplot[black, densely dotted, mark=triangle] table[x=damage, y=rate] {results/e2b_plain_Q.dat};
+  \addplot[black!55, mark=*] table[x=damage, y=rate] {results/e2b_plain_H.dat};
+  \legend{Level L, Level M, Level Q, Level H}
+\nextgroupplot[title={Mode A}]
+  \addplot[black, mark=o] table[x=damage, y=rate] {results/e2b_mode_a_L.dat};
+  \addplot[black, dashed, mark=square] table[x=damage, y=rate] {results/e2b_mode_a_M.dat};
+  \addplot[black, densely dotted, mark=triangle] table[x=damage, y=rate] {results/e2b_mode_a_Q.dat};
+  \addplot[black!55, mark=*] table[x=damage, y=rate] {results/e2b_mode_a_H.dat};
+\nextgroupplot[title={Mode B}]
+  \addplot[black, mark=o] table[x=damage, y=rate] {results/e2b_mode_b_L.dat};
+  \addplot[black, dashed, mark=square] table[x=damage, y=rate] {results/e2b_mode_b_M.dat};
+  \addplot[black, densely dotted, mark=triangle] table[x=damage, y=rate] {results/e2b_mode_b_Q.dat};
+  \addplot[black!55, mark=*] table[x=damage, y=rate] {results/e2b_mode_b_H.dat};
+\end{groupplot}
+\node[anchor=north] at ([yshift=-0.15cm]current bounding box.south) {\pgfplotslegendfromname{e2bleg}};
+\end{tikzpicture}
+\end{document}

@@ -1,21 +1,64 @@
-# --- Foldery tymczasowe i wyjściowe ---
-temp/
+# --- Keys and certificates: never commit ---
+certs_vault/
+cert_vault/
 cert_valut/
-test_qr_images/
-qr_img/
-documentation/
-
-# --- Rozszerzenia plików do ignorowania ---
-*.vscode
-*.keys
-*.key
+bench_cert_vault/
 *.pem
-*.bin
-*.png
-*.SVG
-*.txt
+*.key
+*.keys
 *.cbor
 
-# Opcjonalnie: ignoruj systemowe pliki (np. Mac/Windows)
+# --- Generated output ---
+test_qr_images/
+qr_img/
+paper_run/
+e2e_run/
+*.png
+*.SVG
+*.bin
+*.json
+
+# --- Local working folders of the v1 era (not part of the repository) ---
+temp/
+documentation/
+benchmark_full_pipeline/
+bench_test_qr_images/
+test_benchmark_qrs/
+1.test_benchmark_qrs/
+full-scripts.txt
+qr-test.py
+
+# --- Text files: only the listed ones are tracked ---
+*.txt
+!requirements.txt
+!examples/*.txt
+
+# --- Local editor / assistant settings (not published for now) ---
+.github/copilot-instructions.md
+.github/instructions/
+.vscode/
+*.vscode
+
+# --- Python / build / OS ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
 .DS_Store
 Thumbs.db
+
+# --- Experiments of the journal manuscript: inputs and results are part of the repository ---
+!experiments/paper_codes/*.png
+!experiments/results/*.json
+!experiments/results/cross_mode/*.txt
+!experiments/scenarios/*.png
+!experiments/scenarios/*.txt
+!experiments/scenarios/attack/*.txt
+!experiments/scenarios/attack/*/*.png
+!experiments/scenarios/attack/*/*.txt
+
+# --- Technical supplement images ---
+!docs/img/*.png

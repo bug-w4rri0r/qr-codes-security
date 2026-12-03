@@ -1,0 +1,22 @@
+Loading App Private Key from ./certs_vault/app_priv.pem...
+Loading App Certificate from ./paper_run/v301/cert_W4N_K34.cbor...
+Payload:           "Access to laboratory W4N-K34 granted." (37 bytes, UTF-8 text)
+Generating QR structure using Root + App (Certificate Chain)...
+
+=================================================================
+ SUCCESS - QR CODE GENERATED
+=================================================================
+ PKI Mode:          Root + App (Certificate Chain)
+ Output File:       paper_run/v301/qr_w4n_k34_chain.png
+ Payload:           "Access to laboratory W4N-K34 granted." (37 bytes, UTF-8 text)
+ Certificate:       iss=PWr-Campus sub=W4N-K34 nbf=2025-10-01 exp=2030-12-31
+-----------------------------------------------------------------
+ QR Version:        13 (Max limit: 26)
+ Error Correction:  L
+ Encoding:          Base64 (Safe for Cameras)
+ Compression:       YES (ZLIB)
+ CBOR Size:         314 bytes (before compression)
+ Encoded Size:      314 bytes (after compression, before Base64)
+ QR Text Length:    420 chars (Base64)
+ QR Size:           69x69 modules
+=================================================================
